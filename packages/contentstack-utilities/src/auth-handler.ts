@@ -1,7 +1,6 @@
 import cliux from './cli-ux';
 import configHandler from './config-handler';
 import dotenv from 'dotenv';
-import open from 'open';
 import http from 'http';
 import url from 'url';
 import { handleAndLogError } from './logger/log';
@@ -224,10 +223,19 @@ class AuthHandler {
         { color: 'yellow' },
       );
       cliux.print(url, { color: 'green' });
-      await open(url);
+      await this.openInBrowser(url);
     } catch (error) {
       throw error;
     }
+  }
+
+  /**
+   * Open a URL in the default browser.
+   * `open` (v9+) is ESM-only, so it is loaded with a dynamic import, the same way as chalk in ./chalk.ts.
+   */
+  async openInBrowser(url: string): Promise<void> {
+    const { default: open } = await import('open');
+    await open(url);
   }
 
   async getAccessToken(code: string): Promise<void> {

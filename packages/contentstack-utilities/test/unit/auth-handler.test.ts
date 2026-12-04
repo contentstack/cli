@@ -112,40 +112,50 @@ describe('Auth Handler', () => {
   });
 
   describe('openOAuthURL', () => {
-    let sandbox, openMock;
+    let sandbox, originalOAuthHandler;
+
     beforeEach(() => {
       sandbox = createSandbox();
-      openMock = sandbox.stub().resolves();
-      global.open = openMock;
+      originalOAuthHandler = authHandler['oauthHandler'];
     });
 
     afterEach(() => {
-      delete global.open;
+      authHandler['oauthHandler'] = originalOAuthHandler;
       sandbox.restore();
     });
 
-    it('should open the OAuth URL and resolve with the result', async () => {
+    it('should print the authorize URL and open it in the browser', async () => {
       const expectedURL = 'https://example.com/oauth';
-      const openStub = sandbox.stub().resolves();
+      authHandler['oauthHandler'] = { authorize: sandbox.stub().resolves(expectedURL) };
+      const printStub = sandbox.stub(cliux, 'print');
+      const openInBrowserStub = sandbox.stub(authHandler, 'openInBrowser').resolves();
 
-      sandbox.stub(authHandler, 'setOAuthBaseURL').resolves();
-      sandbox.stub(crypto, 'createHash').returns({ update: () => {}, digest: () => {} });
-      sandbox.stub(authHandler, 'OAuthBaseURL').value('https://example.com');
-      sandbox.stub(authHandler, 'OAuthAppId').value('APP_ID');
-      sandbox.stub(authHandler, 'OAuthResponseType').value('response_type');
-      sandbox.stub(authHandler, 'OAuthClientId').value('client_id');
-      sandbox.stub(authHandler, 'OAuthRedirectURL').value('redirect_uri');
-      sandbox.stub(authHandler, 'OAuthScope').value('scope');
+      await authHandler.openOAuthURL();
+
+      assert.calledOnceWithExactly(openInBrowserStub, expectedURL);
+      assert.calledWith(printStub, expectedURL, { color: 'green' });
+    });
+
+    it('should reject when opening the browser fails', async () => {
+      authHandler['oauthHandler'] = { authorize: sandbox.stub().resolves('https://example.com/oauth') };
       sandbox.stub(cliux, 'print');
-      sandbox.stub(cliux, 'error');
+      sandbox.stub(authHandler, 'openInBrowser').rejects(new Error('Failed to open browser'));
 
-      sandbox.replace(global, 'open', openStub);
-
+      let caught;
       try {
         await authHandler.openOAuthURL();
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught).to.be.instanceOf(Error);
+      expect(caught.message).to.equal('Failed to open browser');
+    });
+  });
 
-        assert.calledWith(openStub, expectedURL);
-      } catch (error) {}
+  describe('openInBrowser', () => {
+    it('should load the ESM-only open package via dynamic import', async () => {
+      const openModule = await import('open');
+      expect(openModule.default).to.be.a('function');
     });
   });
 
