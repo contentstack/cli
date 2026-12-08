@@ -55,7 +55,7 @@
     "rxjs": "^6.6.7",
     "traverse": "^0.6.14",
     "tslib": "^2.9.1",
-    "tty-table": "^4.2.4",
+    "tty-table": "^6.1.0",
     "unique-string": "^2.0.0",
     "short-uuid": "^6.0.3",
     "uuid": "^14.0.3",
