@@ -13,7 +13,8 @@ overrides:
   fast-uri: 4.2.4
   qs: 6.17.1
   traverse: 0.6.14
-  minimatch: 11.0.11
+  minimatch@9: 9.0.9
+  minimatch@11: 11.0.11
 
 importers:
 
@@ -3593,9 +3594,24 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
+  minimatch@10.2.6:
+    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
+    engines: {node: 18 || 20 || >=22}
+
   minimatch@11.0.11:
     resolution: {integrity: sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==}
     engines: {node: 20 || >=22}
+
+  minimatch@3.1.5:
+    resolution: {integrity: sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==}
+
+  minimatch@5.1.9:
+    resolution: {integrity: sha512-7o1wEA2RyMP7Iu7GNba9vc0RWWGACJOCZBJX2GJWip0ikV+wcOsgVuY9uE8CPiyQhkGFSlhuSkZPavN7u1c2Fw==}
+    engines: {node: '>=10'}
+
+  minimatch@9.0.9:
+    resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
+    engines: {node: '>=16 || 14 >=14.17'}
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
@@ -5707,7 +5723,7 @@ snapshots:
       ignore: 5.3.2
       import-fresh: 3.3.1
       js-yaml: 5.5.1
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
       - supports-color
@@ -6139,7 +6155,7 @@ snapshots:
       get-package-type: 0.1.0
       indent-string: 4.0.0
       lilconfig: 3.1.5
-      minimatch: 11.0.11
+      minimatch: 10.2.6
       semver: 7.8.6
       string-width: 4.2.3
       supports-color: 8.1.1
@@ -6650,7 +6666,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       globby: 11.1.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@4.9.5)
     optionalDependencies:
@@ -6665,7 +6681,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       globby: 11.1.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@5.9.3)
     optionalDependencies:
@@ -6680,7 +6696,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       globby: 11.1.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@4.9.5)
     optionalDependencies:
@@ -6695,7 +6711,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       globby: 11.1.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@5.9.3)
     optionalDependencies:
@@ -7754,7 +7770,7 @@ snapshots:
       '@typescript-eslint/parser': 6.21.0(eslint@10.16.0)(typescript@5.9.3)
       eslint-config-xo-space: 0.35.0(eslint@10.16.0)
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0))(eslint@10.16.0)
       eslint-plugin-mocha: 10.5.0(eslint@10.16.0)
       eslint-plugin-n: 15.7.0(eslint@10.16.0)
       eslint-plugin-perfectionist: 2.11.0(eslint@10.16.0)(typescript@5.9.3)
@@ -7815,7 +7831,7 @@ snapshots:
       eslint-config-xo: 0.49.0(eslint@10.16.0)
       eslint-config-xo-space: 0.35.0(eslint@10.16.0)
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0))(eslint@10.16.0)
       eslint-plugin-jsdoc: 50.8.0(eslint@10.16.0)
       eslint-plugin-mocha: 10.5.0(eslint@10.16.0)
       eslint-plugin-n: 17.24.0(eslint@10.16.0)(typescript@5.9.3)
@@ -7868,7 +7884,7 @@ snapshots:
       tinyglobby: 0.2.17
       unrs-resolver: 1.13.0
     optionalDependencies:
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0))(eslint@10.16.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -7883,7 +7899,7 @@ snapshots:
       tinyglobby: 0.2.17
       unrs-resolver: 1.13.0
     optionalDependencies:
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@4.9.5))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0)(typescript@4.9.5))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -7959,7 +7975,7 @@ snapshots:
       hasown: 2.0.4
       is-core-module: 2.18.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       object.fromentries: 2.0.8
       object.groupby: 1.0.3
       object.values: 1.2.1
@@ -7973,7 +7989,7 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0))(eslint@10.16.0):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.2.0
@@ -7988,7 +8004,7 @@ snapshots:
       hasown: 2.0.4
       is-core-module: 2.18.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       object.fromentries: 2.0.8
       object.groupby: 1.0.3
       object.values: 1.2.1
@@ -8017,7 +8033,7 @@ snapshots:
       hasown: 2.0.4
       is-core-module: 2.18.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       object.fromentries: 2.0.8
       object.groupby: 1.0.3
       object.values: 1.2.1
@@ -8031,7 +8047,7 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0))(eslint@10.16.0))(eslint@10.16.0):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.2.0
@@ -8046,7 +8062,7 @@ snapshots:
       hasown: 2.0.4
       is-core-module: 2.18.0
       is-glob: 4.0.3
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       object.fromentries: 2.0.8
       object.groupby: 1.0.3
       object.values: 1.2.1
@@ -8091,7 +8107,7 @@ snapshots:
       eslint-utils: 3.0.0(eslint@10.16.0)
       ignore: 5.3.2
       is-core-module: 2.18.0
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       resolve: 1.22.14
       semver: 7.8.6
 
@@ -8129,7 +8145,7 @@ snapshots:
     dependencies:
       '@typescript-eslint/utils': 7.18.0(eslint@10.16.0)(typescript@4.9.5)
       eslint: 10.16.0
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       natural-compare-lite: 1.4.1
     transitivePeerDependencies:
       - supports-color
@@ -8139,7 +8155,7 @@ snapshots:
     dependencies:
       '@typescript-eslint/utils': 7.18.0(eslint@10.16.0)(typescript@5.9.3)
       eslint: 10.16.0
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       natural-compare-lite: 1.4.1
     transitivePeerDependencies:
       - supports-color
@@ -8386,7 +8402,7 @@ snapshots:
 
   filelist@1.0.6:
     dependencies:
-      minimatch: 11.0.11
+      minimatch: 5.1.9
 
   fill-range@7.1.1:
     dependencies:
@@ -8554,7 +8570,7 @@ snapshots:
     dependencies:
       foreground-child: 3.3.1
       jackspeak: 3.4.3
-      minimatch: 11.0.11
+      minimatch: 9.0.9
       minipass: 7.1.3
       package-json-from-dist: 1.0.1
       path-scurry: 1.11.1
@@ -8570,7 +8586,7 @@ snapshots:
       fs.realpath: 1.0.0
       inflight: 1.0.6
       inherits: 2.0.4
-      minimatch: 11.0.11
+      minimatch: 3.1.5
       once: 1.4.0
       path-is-absolute: 1.0.1
 
@@ -8579,7 +8595,7 @@ snapshots:
       fs.realpath: 1.0.0
       inflight: 1.0.6
       inherits: 2.0.4
-      minimatch: 11.0.11
+      minimatch: 5.1.9
       once: 1.4.0
 
   globals@13.24.0:
@@ -9304,9 +9320,25 @@ snapshots:
 
   min-indent@1.0.1: {}
 
+  minimatch@10.2.6:
+    dependencies:
+      brace-expansion: 5.1.4
+
   minimatch@11.0.11:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.4
+
+  minimatch@3.1.5:
+    dependencies:
+      brace-expansion: 5.1.4
+
+  minimatch@5.1.9:
+    dependencies:
+      brace-expansion: 5.1.4
+
+  minimatch@9.0.9:
+    dependencies:
       brace-expansion: 5.1.4
 
   minimist@1.2.8: {}
@@ -9336,7 +9368,7 @@ snapshots:
       he: 1.2.0
       js-yaml: 5.5.1
       log-symbols: 4.1.0
-      minimatch: 11.0.11
+      minimatch: 5.1.9
       ms: 2.1.3
       serialize-javascript: 6.0.2
       strip-json-comments: 3.1.1
@@ -10389,7 +10421,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 7.2.3
-      minimatch: 11.0.11
+      minimatch: 3.1.5
 
   text-hex@1.0.0: {}
 
