@@ -1,7 +1,7 @@
 {
   "name": "@contentstack/cli-command",
   "description": "Contentstack CLI plugin for configuration",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "author": "Contentstack",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -15,7 +15,7 @@
     "lint": "eslint src/**/*.ts"
   },
   "dependencies": {
-    "@contentstack/cli-utilities": "~2.0.2",
+    "@contentstack/cli-utilities": "~2.1.0",
     "contentstack": "^3.27.1",
     "@oclif/core": "^4.14.0",
     "tslib": "^2.9.1"
