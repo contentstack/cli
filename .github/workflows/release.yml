@@ -37,6 +37,8 @@ jobs:
         run: pipx install ggshield
 
       # Each step publishes its package unless that version is already on npm.
+      # npm pack runs prepack (build) and postpack (GitGuardian scan of the .tgz); publishing the
+      # tarball does not re-run those scripts.
       - name: Publish utilities
         working-directory: packages/contentstack-utilities
         env:
@@ -46,7 +48,10 @@ jobs:
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "skip $name@$version (already on npm)"
           else
-            npm publish --access public
+            # Pack first so the postpack GitGuardian scan has a tarball to check, then publish that tarball.
+            rm -f ./*.tgz
+            npm pack
+            npm publish "./$(echo "${name#@}" | tr / -)-${version}.tgz" --access public
           fi
 
       - name: Publish command
@@ -58,7 +63,10 @@ jobs:
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "skip $name@$version (already on npm)"
           else
-            npm publish --access public
+            # Pack first so the postpack GitGuardian scan has a tarball to check, then publish that tarball.
+            rm -f ./*.tgz
+            npm pack
+            npm publish "./$(echo "${name#@}" | tr / -)-${version}.tgz" --access public
           fi
 
       - name: Publish config
@@ -70,7 +78,10 @@ jobs:
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "skip $name@$version (already on npm)"
           else
-            npm publish --access public
+            # Pack first so the postpack GitGuardian scan has a tarball to check, then publish that tarball.
+            rm -f ./*.tgz
+            npm pack
+            npm publish "./$(echo "${name#@}" | tr / -)-${version}.tgz" --access public
           fi
 
       - name: Publish auth
@@ -82,7 +93,10 @@ jobs:
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "skip $name@$version (already on npm)"
           else
-            npm publish --access public
+            # Pack first so the postpack GitGuardian scan has a tarball to check, then publish that tarball.
+            rm -f ./*.tgz
+            npm pack
+            npm publish "./$(echo "${name#@}" | tr / -)-${version}.tgz" --access public
           fi
 
       - name: Publish core
@@ -94,5 +108,8 @@ jobs:
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "skip $name@$version (already on npm)"
           else
-            npm publish --access public
+            # Pack first so the postpack GitGuardian scan has a tarball to check, then publish that tarball.
+            rm -f ./*.tgz
+            npm pack
+            npm publish "./$(echo "${name#@}" | tr / -)-${version}.tgz" --access public
           fi
