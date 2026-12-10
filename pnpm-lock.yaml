@@ -39,7 +39,7 @@ importers:
         specifier: ~1.22.0
         version: 1.22.0(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/cli-auth':
-        specifier: ~1.8.9
+        specifier: ~1.8.10
         version: link:../contentstack-auth
       '@contentstack/cli-cm-bootstrap':
         specifier: ~1.19.11
@@ -72,10 +72,10 @@ importers:
         specifier: ~1.15.12
         version: 1.15.12(@types/node@14.18.63)
       '@contentstack/cli-command':
-        specifier: ~1.8.9
+        specifier: ~1.8.10
         version: link:../contentstack-command
       '@contentstack/cli-config':
-        specifier: ~1.21.4
+        specifier: ~1.21.5
         version: link:../contentstack-config
       '@contentstack/cli-launch':
         specifier: ^1.11.5
@@ -84,7 +84,7 @@ importers:
         specifier: ~1.12.8
         version: 1.12.8(@types/node@14.18.63)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
+        specifier: ~1.20.2
         version: link:../contentstack-utilities
       '@contentstack/cli-variants':
         specifier: ~1.6.4
@@ -181,10 +181,10 @@ importers:
   packages/contentstack-auth:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
+        specifier: ~1.8.10
         version: link:../contentstack-command
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
+        specifier: ~1.20.2
         version: link:../contentstack-utilities
       '@oclif/core':
         specifier: ^4.11.4
@@ -248,7 +248,7 @@ importers:
   packages/contentstack-command:
     dependencies:
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
+        specifier: ~1.20.2
         version: link:../contentstack-utilities
       '@oclif/core':
         specifier: ^4.11.4
@@ -291,10 +291,10 @@ importers:
   packages/contentstack-config:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
+        specifier: ~1.8.10
         version: link:../contentstack-command
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
+        specifier: ~1.20.2
         version: link:../contentstack-utilities
       '@contentstack/utils':
         specifier: ~1.9.1
