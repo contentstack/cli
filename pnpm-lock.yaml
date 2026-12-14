@@ -13,7 +13,6 @@ overrides:
   fast-uri: 4.2.4
   traverse: 0.6.14
   open: 11.0.4
-  tar@7: 8.1.7
   csv@5: 6.6.4
 
 importers:
@@ -30,41 +29,41 @@ importers:
   packages/contentstack:
     dependencies:
       '@contentstack/cli-audit':
-        specifier: ~1.22.0
-        version: 1.22.0(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.22.1
+        version: 1.22.1(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/cli-auth':
         specifier: ~1.8.10
         version: link:../contentstack-auth
       '@contentstack/cli-cm-bootstrap':
-        specifier: ~1.19.11
-        version: 1.19.11(@types/node@14.18.63)
+        specifier: ~1.19.12
+        version: 1.19.12(@types/node@14.18.63)
       '@contentstack/cli-cm-branches':
-        specifier: ~1.8.7
-        version: 1.8.7(@types/node@14.18.63)
+        specifier: ~1.8.8
+        version: 1.8.8(@types/node@14.18.63)
       '@contentstack/cli-cm-bulk-publish':
-        specifier: ~1.13.2
-        version: 1.13.2(@types/node@14.18.63)
+        specifier: ~1.13.3
+        version: 1.13.3(@types/node@14.18.63)
       '@contentstack/cli-cm-clone':
-        specifier: ~1.21.13
-        version: 1.21.13(@types/node@14.18.63)
+        specifier: ~1.21.14
+        version: 1.21.14(@types/node@14.18.63)
       '@contentstack/cli-cm-export':
-        specifier: ~1.27.2
-        version: 1.27.2(@types/node@14.18.63)
+        specifier: ~1.27.3
+        version: 1.27.3(@types/node@14.18.63)
       '@contentstack/cli-cm-export-to-csv':
-        specifier: ~1.12.10
-        version: 1.12.10(@types/node@14.18.63)
+        specifier: ~1.12.11
+        version: 1.12.11(@types/node@14.18.63)
       '@contentstack/cli-cm-import':
-        specifier: ~1.35.2
-        version: 1.35.2(@types/node@14.18.63)
+        specifier: ~1.35.3
+        version: 1.35.3(@types/node@14.18.63)
       '@contentstack/cli-cm-import-setup':
-        specifier: ~1.8.10
-        version: 1.8.10(@types/node@14.18.63)
+        specifier: ~1.8.11
+        version: 1.8.11(@types/node@14.18.63)
       '@contentstack/cli-cm-migrate-rte':
-        specifier: ~1.7.6
-        version: 1.7.6(@types/node@14.18.63)
+        specifier: ~1.7.7
+        version: 1.7.7(@types/node@14.18.63)
       '@contentstack/cli-cm-seed':
-        specifier: ~1.15.12
-        version: 1.15.12(@types/node@14.18.63)
+        specifier: ~1.15.13
+        version: 1.15.13(@types/node@14.18.63)
       '@contentstack/cli-command':
         specifier: ~1.8.10
         version: link:../contentstack-command
@@ -75,14 +74,14 @@ importers:
         specifier: ^1.11.5
         version: 1.11.5(@types/node@14.18.63)(typescript@4.9.5)
       '@contentstack/cli-migration':
-        specifier: ~1.12.8
-        version: 1.12.8(@types/node@14.18.63)
+        specifier: ~1.12.9
+        version: 1.12.9(@types/node@14.18.63)
       '@contentstack/cli-utilities':
         specifier: ~1.20.2
         version: link:../contentstack-utilities
       '@contentstack/cli-variants':
-        specifier: ~1.6.4
-        version: 1.6.4(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.6.5
+        version: 1.6.5(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.14.0
@@ -681,61 +680,61 @@ packages:
     resolution: {integrity: sha512-dTmUJzXSuayBK+hZydEaXd2mhx61qWQwkwaBBY6LyEOVx/L9aQU5ac8eFNEsd9nrD1+zb9zvDCphLSe8g1F4Qw==}
     engines: {node: '>=0.1.90'}
 
-  '@contentstack/cli-audit@1.22.0':
-    resolution: {integrity: sha512-8f8vSCZVR7BbIrk2xxy4yeR3hMBYLRWgTl/3Rr/cqVSWqphmeIEUfok5W2aU8/7zgoiFoJU/7KAF5uS4NqmDcQ==}
+  '@contentstack/cli-audit@1.22.1':
+    resolution: {integrity: sha512-czifInsnaII8pVtz468v9RMB4/JY6vvQmpqATF8FaKxdjoJ20CFrWkL+e7nnBjQq47Bj6OMFVF6b3ViMiDPHZQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@contentstack/cli-cm-bootstrap@1.19.11':
-    resolution: {integrity: sha512-2s3i6GAjK+D7Ztte2V4wHmTGHeEkCc7RCtUYhkZOaSgKMXUXpalaqR/d7ja+mCNqGPu22DF24qZXiTCjjrAblQ==}
+  '@contentstack/cli-cm-bootstrap@1.19.12':
+    resolution: {integrity: sha512-W2aDIkWVPFlZTFr2d5Lxshajr/cBe42rCF5YETzutzaK7tgrmp3L8LogQtQF2wVgEyRMqjwNmfF/zM4oKFbrrA==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-branches@1.8.7':
-    resolution: {integrity: sha512-TGXbNvp9EUGoIjzBHRAEdpfaDpZWyZR0RgJ/dKfR3A4K2tkBMDrzAofqHWXrObpIkl6gEzGL8lybUuGDkGnmcQ==}
+  '@contentstack/cli-cm-branches@1.8.8':
+    resolution: {integrity: sha512-Jm444VoCPxSPToYyIT32XuRlyzd//AWuT0j8fQoHRjRysmWT7UvGenzwqRHsbIQsmMOOgf8kzamtlpjnvfKx5Q==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-bulk-publish@1.13.2':
-    resolution: {integrity: sha512-XI2Z2ludKy5ZWf63uZogd1nmEZ+vrGV+00WL3Yu2uFKz7wzeTsA4W8BKeiBNwVu7+9z4FnQuMEbmUqjErCi6pA==}
+  '@contentstack/cli-cm-bulk-publish@1.13.3':
+    resolution: {integrity: sha512-5ESqHstCUsnmcq1iTiUdV2ZbOTEc6qeMYr5A3u2FEhqMhv7ImyxzJgLzjPr4pwnX9jqjEpnzhsz2YTn6fztWhQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-clone@1.21.13':
-    resolution: {integrity: sha512-m1uUcB8qMoOK5LoQbAUpp9qLeyuL/Xqbk/7jniPoYj0jUT+nhPVAqDMy182YupGOpeRf55GQPUnJQ0keTO5+zQ==}
+  '@contentstack/cli-cm-clone@1.21.14':
+    resolution: {integrity: sha512-dsUOtrAsDxpcAKlZNiopQ3u2gz4ZP1PFy6PRzQc5Uj/Jnm89BqF1+VFNGBFQgQcNJF6DlOepNdJfyNQ9g4oTPQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-export-to-csv@1.12.10':
-    resolution: {integrity: sha512-CMoAwbA0ki7zhqfhjyBI7x2KqErJYAi/1Xo0egOTdnm8a5jJbrTI2DEMdkiifps4yIKb63SOlfVdYhzgdHxztA==}
+  '@contentstack/cli-cm-export-to-csv@1.12.11':
+    resolution: {integrity: sha512-qOGi89LvFjAVcmuBlSn/zHyRdL7d9UPArcKgJ4McDApkDvQp18Bs95AG8nIzRb/GZF94DAyA5dgDt/E0H5MK3A==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-export@1.27.2':
-    resolution: {integrity: sha512-YfKVnmx12U8ar0x9W+qTh8E4wNIaBSvbAcvA3DCFEYLDAXrdiSH8fjjoNXHfTBvEN2XMssv2ooNwKSCSmR63EQ==}
+  '@contentstack/cli-cm-export@1.27.3':
+    resolution: {integrity: sha512-SWK8IYlZXGkYDIBO8HMMr15vxOoyBMYnzCpmk7fl8g2s44KqXOKZSnfnIO/6/tNoGk6+yNgHPU9nfRULmk38gQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-import-setup@1.8.10':
-    resolution: {integrity: sha512-bjoiOvQVAJU0+DWIBsX+owsw7xyQrTHjceWUwMRqiARtcgkiw1zxIS6hG80Jy/tlQn0Q181smL3fireMXRLFPA==}
+  '@contentstack/cli-cm-import-setup@1.8.11':
+    resolution: {integrity: sha512-6sVFGrdFcd0Lb+qkbyTRkgeZPRwWOmBiibu0klbiTp0C7ZfR9dkFgnhmwOuaRoTmneQCJwDIIvG5JMsuSS7Wnw==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-import@1.35.2':
-    resolution: {integrity: sha512-u5s2OZUf9ee2CGeuIbGVD7IZUy5lv2JvonueLWf5iHnJU1GLrOoXHtcrIn5AzyTgAh4Im9hBWC55sg6c7e7fYA==}
+  '@contentstack/cli-cm-import@1.35.3':
+    resolution: {integrity: sha512-dzvXvRsXwbTzlgA9Sk/Qah8Ig2X7dS0DwD+Xphn+CoktQkU1YVEyX22jBZc+Ot89hOFqYEPqEhqrn+ziblbHMA==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-migrate-rte@1.7.6':
-    resolution: {integrity: sha512-SqQpZcL4q/cgzCpGYkPgoTevd8LDxlk1Igu0MtmRzCow+RMfuiLZ94tTalQ4uWa0xcjaBg302/7AWyXpcWYnqA==}
+  '@contentstack/cli-cm-migrate-rte@1.7.7':
+    resolution: {integrity: sha512-2npgvIVNTi3cKFqNN7ZxOFDGvNFYpEXzSWS+KlEssvorcVuy2SIwrfTzNdu7fx7tPAmTPgh17yp0KC8XegI8cQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-cm-seed@1.15.12':
-    resolution: {integrity: sha512-J06jY2//99LYX2XTTXl4hrIz3+HN8yklYyMhCXpkwHXIylXuZfqAuaHqeroIzVjCUvpqaqhmcye8sMeCt8NdMQ==}
+  '@contentstack/cli-cm-seed@1.15.13':
+    resolution: {integrity: sha512-cBB9s87oELbPEZilOx9MbBS1XTX/U8hIACd1aDAYhvaOm5SLuWcKooTl72SJEQ1KGLNuQKLyci4buPHF/kpetQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-command@1.8.9':
-    resolution: {integrity: sha512-w64NLEL+0KdHAL4AZQYz354cCNoy7ObhJh9cDnlg7CLP2oLfOzZxtHn8kOXO9NdXm7kDAq9W3Q8wftVSROdiGg==}
+  '@contentstack/cli-command@1.8.10':
+    resolution: {integrity: sha512-NFsk9o8jqSsy3YIf68fFKE2QJ8M4k78ZRdve0DKnCmgWAbPmW4I+NJq9DxJ1CrY8x4Hh0mPygwHDHogIK+7sqg==}
     engines: {node: '>=22.0.0'}
 
   '@contentstack/cli-command@2.0.3':
     resolution: {integrity: sha512-t9iGmonc+S715GQA6RcFTWQ9hKbCUh0dLcR6k/vBJxTXKJdyvJjEJAKURqG+RaLldbBFHzMMFxXCFgfQFyAhqQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-config@1.21.4':
-    resolution: {integrity: sha512-WpHkEcaCxCpTOo0I8+iKKRYBmxcEHDURkAGS8RKyk/JQDKy1o2UI8a3/I3LQDAjd1Xni6YNLn3BS5NauICbmwQ==}
+  '@contentstack/cli-config@1.21.5':
+    resolution: {integrity: sha512-GjMxtK+jBMf+ZW4/QFvxmLbeUeiaBZ7+7/MAQob4qLxWEaHsccur3YwuOmR+etXVhgUHPkyHwC6l8A/SmpSaxw==}
     engines: {node: '>=22.0.0'}
 
   '@contentstack/cli-launch@1.11.5':
@@ -743,18 +742,18 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@contentstack/cli-migration@1.12.8':
-    resolution: {integrity: sha512-tnY6qhfsM5l/d6FQNdhFIisNAm7pgsDKkkUp6924Eg5/lx95+JGgV/Yda+4NLdBGZoaMf1aE8FhhHDmifjAI4Q==}
+  '@contentstack/cli-migration@1.12.9':
+    resolution: {integrity: sha512-JTd9AbFkZAykc2HN/ROfGA3quig+vettK9U2NoVaiq/pFmP46JOgeeHBzlnBVy6C3GMXSAF4049kF6rwTDDzqw==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-utilities@1.20.1':
-    resolution: {integrity: sha512-hQjW1Z2wY8lGK7jQrj1QTuxzOc7ws20O1/Mif09FcD26ReHd/fIYv9kwVd8VBI5cUKRnRwGR4RN+0tUlLZvFoA==}
+  '@contentstack/cli-utilities@1.20.2':
+    resolution: {integrity: sha512-Jve/f55DO7QPUHNBZ7mmhzEgAQ/+b4CHKninEKSpukwpRWk0ORi3yuLhjCZZJbyuo2iR6AQpn5H35ED9LqxFKg==}
 
   '@contentstack/cli-utilities@2.1.0':
     resolution: {integrity: sha512-m8jIi3oyexGjQpBm7l5UK2IdJfKuqzUGuJtAyuNlqC+2HeIASw7FqwEDsycuhHYuq02dUh07BnSkzRQwPqLmZw==}
 
-  '@contentstack/cli-variants@1.6.4':
-    resolution: {integrity: sha512-/uBeX3e66gmf96Ohbjw4bJAtSbosdwU9CkKcPsN5pJul8lEOTLEj5SlJp4BGV/ywey/Gu0qnBIgB4imHCD+ZYw==}
+  '@contentstack/cli-variants@1.6.5':
+    resolution: {integrity: sha512-bkAziiQzRULph7s4uRLGjatzYHILai3Fs67gElellbjzS85WiM01BQMH3oUfN4H/6gMZFR7qkyrXF89Ysus40g==}
 
   '@contentstack/json-rte-serializer@2.1.0':
     resolution: {integrity: sha512-klw+0kH5UtL4mHGDP7A8olZIaA4CoyAVzveYqso8uxeDXKkTvwF8D5HBhCqQLr0NXwhofl+FF431cbzGZ3TNCg==}
@@ -6096,10 +6095,10 @@ snapshots:
 
   '@colors/colors@1.6.1': {}
 
-  '@contentstack/cli-audit@1.22.0(@types/node@14.18.63)(debug@4.4.3)':
+  '@contentstack/cli-audit@1.22.1(@types/node@14.18.63)(debug@4.4.3)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       chalk: 4.1.2
       fast-csv: 4.3.6
@@ -6112,12 +6111,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-bootstrap@1.19.11(@types/node@14.18.63)':
+  '@contentstack/cli-cm-bootstrap@1.19.12(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-cm-seed': 1.15.12(@types/node@14.18.63)
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-config': 1.21.4(@types/node@14.18.63)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-cm-seed': 1.15.13(@types/node@14.18.63)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-config': 1.21.5(@types/node@14.18.63)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       inquirer: 8.2.7(@types/node@14.18.63)
       mkdirp: 2.1.6
@@ -6127,10 +6126,10 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-branches@1.8.7(@types/node@14.18.63)':
+  '@contentstack/cli-cm-branches@1.8.8(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       chalk: 4.1.2
       just-diff: 6.0.2
@@ -6141,11 +6140,11 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-bulk-publish@1.13.2(@types/node@14.18.63)':
+  '@contentstack/cli-cm-bulk-publish@1.13.3(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-config': 1.21.4(@types/node@14.18.63)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-config': 1.21.5(@types/node@14.18.63)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       chalk: 4.1.2
       dotenv: 16.6.1
@@ -6157,13 +6156,13 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-clone@1.21.13(@types/node@14.18.63)':
+  '@contentstack/cli-cm-clone@1.21.14(@types/node@14.18.63)':
     dependencies:
       '@colors/colors': 1.6.1
-      '@contentstack/cli-cm-export': 1.27.2(@types/node@14.18.63)
-      '@contentstack/cli-cm-import': 1.35.2(@types/node@14.18.63)
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-cm-export': 1.27.3(@types/node@14.18.63)
+      '@contentstack/cli-cm-import': 1.35.3(@types/node@14.18.63)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       chalk: 4.1.2
       inquirer: 8.2.7(@types/node@14.18.63)
@@ -6178,10 +6177,10 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-export-to-csv@1.12.10(@types/node@14.18.63)':
+  '@contentstack/cli-cm-export-to-csv@1.12.11(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       fast-csv: 4.3.6
       inquirer: 8.2.7(@types/node@14.18.63)
@@ -6192,11 +6191,11 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-export@1.27.2(@types/node@14.18.63)':
+  '@contentstack/cli-cm-export@1.27.3(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-variants': 1.6.4(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-variants': 1.6.5(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       async: 3.2.6
       big-json: 3.2.0
@@ -6214,10 +6213,10 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-import-setup@1.8.10(@types/node@14.18.63)':
+  '@contentstack/cli-cm-import-setup@1.8.11(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       big-json: 3.2.0
       chalk: 4.1.2
@@ -6232,12 +6231,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-cm-import@1.35.2(@types/node@14.18.63)':
+  '@contentstack/cli-cm-import@1.35.3(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-audit': 1.22.0(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-variants': 1.6.4(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-audit': 1.22.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-variants': 1.6.5(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       big-json: 3.2.0
       bluebird: 3.7.2
@@ -6255,10 +6254,10 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@contentstack/cli-cm-migrate-rte@1.7.6(@types/node@14.18.63)':
+  '@contentstack/cli-cm-migrate-rte@1.7.7(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/json-rte-serializer': 2.1.0
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
@@ -6276,11 +6275,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@contentstack/cli-cm-seed@1.15.12(@types/node@14.18.63)':
+  '@contentstack/cli-cm-seed@1.15.13(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-cm-import': 1.35.2(@types/node@14.18.63)
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-cm-import': 1.35.3(@types/node@14.18.63)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       inquirer: 8.2.7(@types/node@14.18.63)
       mkdirp: 1.0.4
       tar: 8.1.7
@@ -6291,9 +6290,9 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-command@1.8.9(@types/node@14.18.63)(debug@4.4.3)':
+  '@contentstack/cli-command@1.8.10(@types/node@14.18.63)(debug@4.4.3)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       contentstack: 3.27.1
     transitivePeerDependencies:
@@ -6313,10 +6312,10 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-config@1.21.4(@types/node@14.18.63)':
+  '@contentstack/cli-config@1.21.5(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/utils': 1.9.1
       '@oclif/core': 4.14.0
     transitivePeerDependencies:
@@ -6363,10 +6362,10 @@ snapshots:
       - supports-color
       - typescript
 
-  '@contentstack/cli-migration@1.12.8(@types/node@14.18.63)':
+  '@contentstack/cli-migration@1.12.9(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)(debug@4.4.3)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       async: 3.2.6
       callsites: 3.1.0
@@ -6383,7 +6382,7 @@ snapshots:
       - zen-observable
       - zenObservable
 
-  '@contentstack/cli-utilities@1.20.1(@types/node@14.18.63)(debug@4.4.3)':
+  '@contentstack/cli-utilities@1.20.2(@types/node@14.18.63)(debug@4.4.3)':
     dependencies:
       '@contentstack/management': 1.31.3(debug@4.4.3)
       '@contentstack/marketplace-sdk': 1.5.4(debug@4.4.3)
@@ -6462,9 +6461,9 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-variants@1.6.4(@types/node@14.18.63)(debug@4.4.3)':
+  '@contentstack/cli-variants@1.6.5(@types/node@14.18.63)(debug@4.4.3)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core': 4.14.0
       lodash: 4.18.1
       mkdirp: 1.0.4
