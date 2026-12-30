@@ -1,7 +1,8 @@
 import { redactKeys } from '../redact';
 import { klona } from 'klona/full';
 import { normalize } from 'path';
-import * as winston from 'winston';
+import type * as winston from 'winston';
+import { loadWinston } from './load-winston';
 import { levelColors, logLevels, PROGRESS_SUPPORTED_MODULES } from '../constants/logging';
 import { LoggerConfig, LogLevel, LogType } from '../interfaces/index';
 import { configHandler } from '..';
@@ -23,11 +24,18 @@ export default class Logger {
     /stack/i,
   ];
 
-  private logSensitiveKeys = [/authtoken/i, /secret/i, /token/i, /management[-._]?token/i, /delivery[-._]?token/i];
+  private logSensitiveKeys = [
+    /^authorization$/i,
+    /authtoken/i,
+    /secret/i,
+    /token/i,
+    /management[-._]?token/i,
+    /delivery[-._]?token/i,
+  ];
 
   constructor(config: LoggerConfig) {
     this.config = config;
-    winston.addColors(levelColors);
+    loadWinston().addColors(levelColors);
     this.loggers = {
       error: this.getLoggerInstance('error'),
       warn: this.getLoggerInstance('warn'),
@@ -54,6 +62,7 @@ export default class Logger {
   }
 
   private createLogger(level: LogLevel, filePath: string): winston.Logger {
+    const winston = loadWinston();
     const transports: winston.transport[] = [
       new winston.transports.File({
         ...this.loggerOptions,

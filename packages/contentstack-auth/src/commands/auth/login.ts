@@ -59,7 +59,10 @@ export default class LoginCommand extends BaseCommand<typeof LoginCommand> {
       log.debug('Management API client initialized successfully.', this.contextDetails);
 
       const { flags: loginFlags } = await this.parse(LoginCommand);
-      log.debug('Token add flags parsed.', { ...this.contextDetails, flags: loginFlags });
+      log.debug('Token add flags parsed.', {
+        ...this.contextDetails,
+        flags: { ...loginFlags, ...(loginFlags.password && { password: '[REDACTED]' }) },
+      });
 
       authHandler.client = managementAPIClient;
       log.debug('Auth handler client set', this.contextDetails);

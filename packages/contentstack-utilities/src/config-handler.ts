@@ -1,7 +1,7 @@
 import Conf from 'conf';
 import has from 'lodash/has';
 import { v4 as uuid } from 'uuid';
-import { existsSync, unlinkSync, readFileSync, statSync } from 'fs';
+import { chmodSync, existsSync, unlinkSync, readFileSync, statSync } from 'fs';
 import { getChalk } from './chalk';
 import { cliux } from '.';
 import { withFileLock } from './file-lock';
@@ -34,12 +34,30 @@ function fileSignature(filePath: string): string | undefined {
   }
 }
 
+// Conf's own default, 0666, ignores the umask and lets every user of the machine change the file.
+const CONFIG_FILE_MODE = 0o644 & ~process.umask();
+
+/** Repairs files written by earlier versions. They hold saved tokens and the key that encrypts them. */
+function removeWriteAccessForOthers(filePath: string): void {
+  try {
+    const { mode } = statSync(filePath);
+    if (mode & 0o022) chmodSync(filePath, mode & ~0o022);
+  } catch {
+    /* no file yet, or it belongs to another user */
+  }
+}
+
 /**
  * Conf re-reads and decrypts the whole file on every `get`, and each decryption derives its key
  * again with 10,000 PBKDF2 rounds. This keeps the decrypted store until the file changes on disk,
  * so writes from this process or from another one are still picked up on the next read.
  */
 class CachedConf extends Conf<Record<string, any>> {
+  constructor(options: ConstructorParameters<typeof Conf<Record<string, any>>>[0]) {
+    super({ ...options, configFileMode: CONFIG_FILE_MODE });
+    removeWriteAccessForOthers(this.path);
+  }
+
   get store(): Record<string, any> {
     const signature = fileSignature(this.path);
     const snapshot = storeSnapshots.get(this);
@@ -57,6 +75,9 @@ class CachedConf extends Conf<Record<string, any>> {
 
   set store(value: Record<string, any>) {
     super.store = value;
+    // Keep what was just written, so the next read does not have to decrypt it again.
+    const signature = fileSignature(this.path);
+    if (signature) storeSnapshots.set(this, { signature, store: JSON.parse(JSON.stringify(value)) });
   }
 
   // Each of these reads the whole file and writes it back, so parallel commands must take turns.

@@ -62,4 +62,20 @@ describe('config store cache', function () {
       return Object.keys(config.get('p')).length;`);
     expect(result).to.equal(6);
   });
+
+  it('does not let other users change the config files, including ones from earlier versions', function () {
+    if (process.platform === 'win32') this.skip();
+    const result = inFreshProcess(`
+      const fs = require('fs'), path = require('path');
+      config.set('a', 1);
+      const dir = process.env.CS_CLI_CONFIG_PATH;
+      const files = () => fs.readdirSync(dir).filter((f) => f.startsWith('contentstack_cli'));
+      const modes = () => files().map((f) => fs.statSync(path.join(dir, f)).mode & 0o022);
+      const first = modes();
+      files().forEach((f) => fs.chmodSync(path.join(dir, f), 0o666));
+      require('child_process').execFileSync(process.execPath, ['-r', 'ts-node/register/transpile-only', '-e',
+        "require('./src').configHandler.get('a')"], { env: process.env });
+      return [...first, ...modes()];`);
+    expect(result).to.deep.equal([0, 0, 0, 0]);
+  });
 });

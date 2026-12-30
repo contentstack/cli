@@ -1,7 +1,9 @@
 import { redactKeys } from './redact';
 import { klona } from 'klona/full';
 import path, { normalize } from 'path';
-import winston, { LogEntry } from 'winston';
+import type * as winston from 'winston';
+import type { LogEntry } from 'winston';
+import { loadWinston } from './logger/load-winston';
 
 import { cliux as ux, PrintOptions, messageHandler, sanitizePath } from './index';
 
@@ -16,6 +18,7 @@ export class LoggerService {
   constructor(pathToLog: string, name: string) {
     this.data = null;
     this.name = null;
+    const winston = loadWinston();
     const logger = winston.createLogger({
       transports: [
         new winston.transports.File({
@@ -160,6 +163,7 @@ export default class Logger {
   getLoggerInstance(level: 'error' | 'info' | 'hidden' = 'info'): winston.Logger {
     const filePath = normalize(process.env.CS_CLI_LOG_PATH || this.config.basePath).replace(/^(\.\.(\/|\\|$))+/, '');
 
+    const winston = loadWinston();
     const transports: winston.transport[] = [];
 
     if (level !== 'hidden') {
