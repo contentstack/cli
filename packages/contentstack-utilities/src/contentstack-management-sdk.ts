@@ -1,6 +1,5 @@
 import type { ContentstackClient, ContentstackConfig } from '@contentstack/management';
 import authHandler from './auth-handler';
-import { Agent } from 'node:https';
 import configHandler, { default as configStore } from './config-handler';
 import {
   getProxyConfigForHost,
@@ -8,6 +7,7 @@ import {
   clearProxyEnv,
   shouldBypassProxy,
 } from './proxy-helper';
+import { keepAliveAgent } from './keep-alive-agent';
 import { requestPacerPlugin } from './request-pacer';
 import dotenv from 'dotenv';
 
@@ -41,14 +41,7 @@ class ManagementSDKInitiator {
       retryLimit: 3,
       timeout: proxyConfig ? 10000 : 60000, // 10s timeout with proxy, 60s without
       delayMs: config.delayMs,
-      httpsAgent: new Agent({
-        maxSockets: 100,
-        maxFreeSockets: 10,
-        keepAlive: true,
-        timeout: 60000, // active socket keepalive for 60 seconds
-        // NOTE freeSocketTimeout option not exist in https client
-        // freeSocketTimeout: 30000, // free socket keepalive for 30 seconds
-      }),
+      httpsAgent: keepAliveAgent,
       retryDelay: Math.floor(Math.random() * (8000 - 3000 + 1) + 3000),
       logHandler: (level, data) => {},
       retryCondition: (error: any): boolean => {

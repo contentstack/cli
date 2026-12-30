@@ -1,10 +1,10 @@
-import { Agent } from 'node:https';
 import type { App, AppData } from '@contentstack/marketplace-sdk/types/marketplace/app';
 import type { ContentstackConfig, ContentstackClient, ContentstackToken } from '@contentstack/marketplace-sdk';
 import type { Installation } from '@contentstack/marketplace-sdk/types/marketplace/installation';
 
 import authHandler from './auth-handler';
 import configStore from './config-handler';
+import { keepAliveAgent } from './keep-alive-agent';
 
 type ConfigType = Pick<ContentstackConfig, 'host' | 'endpoint' | 'retryDelay' | 'retryLimit'> & {
   skipTokenValidity?: string;
@@ -30,12 +30,7 @@ class MarketplaceSDKInitiator {
       // host: 'api.contentstack.io',
       maxContentLength: 100000000,
       maxBodyLength: 1000000000,
-      httpsAgent: new Agent({
-        timeout: 60000, // active socket keepalive for 60 seconds
-        maxSockets: 100,
-        keepAlive: true,
-        maxFreeSockets: 10,
-      }),
+      httpsAgent: keepAliveAgent,
       retryDelay: Math.floor(Math.random() * (8000 - 3000 + 1) + 3000),
       retryCondition: (error: any): boolean => {
         if (error?.response?.status) {
