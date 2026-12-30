@@ -8,6 +8,7 @@ import {
   clearProxyEnv,
   shouldBypassProxy,
 } from './proxy-helper';
+import { requestPacerPlugin } from './request-pacer';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -160,6 +161,10 @@ class ManagementSDKInitiator {
     const earlyAccessHeaders = configStore.get(`earlyAccessHeaders`);
     if (earlyAccessHeaders && Object.keys(earlyAccessHeaders).length > 0) {
       option.early_access = Object.values(earlyAccessHeaders);
+    }
+
+    if (config.paceRequests) {
+      option.plugins = [requestPacerPlugin as any];
     }
 
     // Loaded on demand so commands that never call the API do not load the SDK.

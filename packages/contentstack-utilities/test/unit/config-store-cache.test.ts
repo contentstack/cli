@@ -53,4 +53,13 @@ describe('config store cache', function () {
       return config.get('x');`);
     expect(result).to.equal('new');
   });
+
+  it('keeps every setting when several processes write at once', () => {
+    const result = inFreshProcess(`
+      require('child_process').execSync([1, 2, 3, 4, 5, 6].map((i) =>
+        '"' + process.execPath + '" -r ts-node/register/transpile-only -e "require(\\'./src\\').configHandler.set(\\'p.k' + i + '\\', 1)" &'
+      ).join(' ') + ' wait', { env: process.env, shell: '/bin/sh' });
+      return Object.keys(config.get('p')).length;`);
+    expect(result).to.equal(6);
+  });
 });

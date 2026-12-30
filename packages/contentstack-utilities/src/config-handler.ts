@@ -4,6 +4,7 @@ import { v4 as uuid } from 'uuid';
 import { existsSync, unlinkSync, readFileSync, statSync } from 'fs';
 import { getChalk } from './chalk';
 import { cliux } from '.';
+import { withFileLock } from './file-lock';
 
 const ENC_KEY = process.env.ENC_KEY || 'encryptionKey';
 const ENCRYPT_CONF: boolean = has(process.env, 'ENCRYPT_CONF') ? process.env.ENCRYPT_CONF === 'true' : true;
@@ -56,6 +57,15 @@ class CachedConf extends Conf<Record<string, any>> {
 
   set store(value: Record<string, any>) {
     super.store = value;
+  }
+
+  // Each of these reads the whole file and writes it back, so parallel commands must take turns.
+  set(...args: any[]): void {
+    withFileLock(this.path, () => (super.set as (...values: any[]) => void)(...args));
+  }
+
+  delete(key: any): void {
+    withFileLock(this.path, () => super.delete(key));
   }
 }
 
@@ -152,7 +162,10 @@ class Config {
     let obfuscationKey: any = encConfig?.get(obfuscationKeyName);
 
     if (!obfuscationKey) {
-      encConfig.set(obfuscationKeyName, uuid());
+      withFileLock(encConfig.path, () => {
+        // Another first run may have created the key while this one waited.
+        if (!encConfig.get(obfuscationKeyName)) encConfig.set(obfuscationKeyName, uuid());
+      });
       obfuscationKey = encConfig?.get(obfuscationKeyName);
     }
 
