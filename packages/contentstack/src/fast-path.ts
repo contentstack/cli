@@ -1,5 +1,6 @@
-import { Config } from '@oclif/core';
-import HelpClass from './help';
+import type { Config as OclifConfig } from '@oclif/core';
+import * as os from 'os';
+import * as path from 'path';
 
 const HELP_FLAGS = new Set(['--help', '-h']);
 const VERSION_FLAGS = new Set(['--version', '-v']);
@@ -9,6 +10,19 @@ function asksForHelp(argv: string[]): boolean {
   const end = argv.indexOf('--');
   const args = end === -1 ? argv : argv.slice(0, end);
   return argv.length === 0 || args.some((arg) => HELP_FLAGS.has(arg));
+}
+
+/** `bin/run.js` passes its own folder, as it does to oclif, and the package sits one level up. */
+function findRoot(dir: string): string {
+  return path.basename(dir) === 'bin' ? path.dirname(dir) : dir;
+}
+
+/** The text oclif prints for its version flag, or undefined on WSL, which oclif has to detect itself. */
+function userAgent(root: string): string | undefined {
+  if (process.platform === 'linux' && /microsoft/i.test(os.release())) return undefined;
+  const { name, version } = require(path.join(root, 'package.json')); // eslint-disable-line @typescript-eslint/no-require-imports
+  const arch = os.arch() === 'ia32' ? 'x86' : os.arch();
+  return `${name}/${version} ${process.platform}-${arch} node-${process.version}`;
 }
 
 /**
@@ -21,7 +35,19 @@ export async function runFastPath(argv: string[], root: string): Promise<boolean
   const isVersion = VERSION_FLAGS.has(argv[0]);
   if (!isVersion && !asksForHelp(argv)) return false;
 
-  let config: Config;
+  if (isVersion) {
+    const text = userAgent(findRoot(root));
+    if (text) {
+      process.stdout.write(`${text}\n`);
+      return true;
+    }
+  }
+
+  // Loaded here because the version text above does not need oclif.
+  const { Config } = await import('@oclif/core');
+  const { default: HelpClass } = await import('./help');
+
+  let config: OclifConfig;
   try {
     config = await Config.load(root);
   } catch {

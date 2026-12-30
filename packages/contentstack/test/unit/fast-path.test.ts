@@ -1,3 +1,4 @@
+import { Config } from '@oclif/core';
 import { expect } from 'chai';
 import * as path from 'path';
 import { restore, stub } from 'sinon';
@@ -29,6 +30,12 @@ describe('fast path', () => {
       expect(output).to.match(/^@contentstack\/cli\/\d+\.\d+\.\d+\S* \S+ node-v\d+\S*\n$/);
     });
   }
+
+  it('prints the same version text as oclif', async () => {
+    const config = await Config.load(root);
+    await run(['--version']);
+    expect(output).to.equal(`${config.userAgent}\n`);
+  });
 
   it('leaves ordinary commands to the normal route', async () => {
     expect(await run(['config:get:region'])).to.equal(false);

@@ -1,13 +1,23 @@
-import map from "lodash/map";
-import omit from "lodash/omit";
-import pick from "lodash/pick";
-import assign from "lodash/assign";
-import isEmpty from "lodash/isEmpty";
-import forEach from "lodash/forEach";
+import isEmpty from 'lodash/isEmpty';
+
+// lodash's map, omit and pick bring in over a hundred files, which only commands that write content need.
+/* eslint-disable @typescript-eslint/no-require-imports */
+const load = {
+  get map(): typeof import('lodash/map') {
+    return require('lodash/map');
+  },
+  get omit(): typeof import('lodash/omit') {
+    return require('lodash/omit');
+  },
+  get pick(): typeof import('lodash/pick') {
+    return require('lodash/pick');
+  },
+};
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 function getKeysFromArray(keys: string[], obj: any): string {
   let keyName = "";
-  forEach(keys, (key: string) => {
+  keys.forEach((key: string) => {
     keyName += keyName ? `_${obj[key]}` : obj[key];
   });
 
@@ -19,7 +29,8 @@ function mapKeyAndVal(
   keyName: string | string[],
   omitKeys: Array<string> = []
 ): Record<string, unknown> {
-  return assign(
+  const { map, omit } = load;
+  return Object.assign(
     {},
     ...map(array, (row) => {
       if (Array.isArray(keyName))
@@ -37,6 +48,7 @@ function getMetaData(
   if (handler instanceof Function) handler(array);
   if (isEmpty(array) || isEmpty(pickKeys)) return;
 
+  const { map, pick } = load;
   return map(array, (row: any) => pick(row, pickKeys));
 }
 

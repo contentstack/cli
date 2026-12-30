@@ -11,7 +11,7 @@ type Bucket = {
   queue: Promise<void>;
 };
 
-type PacedRequest = { method?: string };
+type PacedRequest = { method?: string; url?: string; baseURL?: string };
 type PacedResult = {
   status?: number;
   headers?: any;
@@ -19,24 +19,31 @@ type PacedResult = {
   response?: { status?: number; headers?: any };
 };
 
-const DEFAULT_LIMIT = 10; // documented Content Management API limit, per organization, for reads and for writes
+// Documented defaults per organization: https://www.contentstack.com/docs/developers/apis
+const DEFAULT_LIMITS = {
+  read: 10, // Content Management API
+  write: 10, // Content Management API
+  file: 100, // asset files that the CDN has to fetch from the origin
+};
 const TARGET_SHARE = 0.9; // leave room for other clients of the same organization
 const MIN_FACTOR = 0.1;
 const RECOVER_AFTER = 20;
+const MAX_HOLD_MS = 60_000;
 const TIMER_DRIFT_MS = 20; // timers fire a little late, which is made up on the next request
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Spaces requests evenly just under the API's rate limit, with separate allowances for reads and writes.
+ * Spaces requests evenly just under the API's rate limit, with separate allowances for reads, writes
+ * and file downloads.
  * It follows the `x-ratelimit-limit` response header, and slows down for a while after a 429.
  */
 export class RequestPacer {
   private readonly buckets = new Map<string, Bucket>();
 
   /** Resolves when the request may be sent. */
-  acquire(method?: string): Promise<void> {
-    const bucket = this.bucketFor(method);
+  acquire(request?: PacedRequest): Promise<void> {
+    const bucket = this.bucketFor(request);
     bucket.queue = bucket.queue.then(() => this.waitForTurn(bucket));
     return bucket.queue;
   }
@@ -53,7 +60,7 @@ export class RequestPacer {
   /** Learns from a response or an error of the API client. */
   observe(result: PacedResult): void {
     const response = result?.response ?? result;
-    const bucket = this.bucketFor(result?.config?.method);
+    const bucket = this.bucketFor(result?.config);
     const limit = Number(this.header(response?.headers, 'x-ratelimit-limit'));
     if (limit > 0) bucket.limit = limit;
 
@@ -61,7 +68,8 @@ export class RequestPacer {
       // Requests sent together are refused together, which counts as one slowdown.
       if (bucket.heldUntil <= Date.now()) bucket.factor = Math.max(MIN_FACTOR, bucket.factor / 2);
       bucket.successes = 0;
-      bucket.heldUntil = Date.now() + 1000;
+      const retryAfter = Number(this.header(response.headers, 'retry-after')) || 0;
+      bucket.heldUntil = Date.now() + Math.min(MAX_HOLD_MS, Math.max(1000, retryAfter * 1000));
       return;
     }
 
@@ -74,11 +82,14 @@ export class RequestPacer {
     return headers?.[name] ?? headers?.get?.(name) ?? undefined;
   }
 
-  private bucketFor(method = 'get'): Bucket {
-    const key = /^(get|head)$/i.test(method) ? 'read' : 'write';
+  private bucketFor({ method = 'get', url = '', baseURL = '' }: PacedRequest = {}): Bucket {
+    let key: keyof typeof DEFAULT_LIMITS = /^(get|head)$/i.test(method) ? 'read' : 'write';
+    // API calls use paths; only downloads name a full address on another host.
+    if (key === 'read' && /^https?:/i.test(url) && !(baseURL && url.startsWith(baseURL))) key = 'file';
+
     let bucket = this.buckets.get(key);
     if (!bucket) {
-      bucket = { limit: DEFAULT_LIMIT, factor: 1, nextAt: 0, heldUntil: 0, successes: 0, queue: Promise.resolve() };
+      bucket = { limit: DEFAULT_LIMITS[key], factor: 1, nextAt: 0, heldUntil: 0, successes: 0, queue: Promise.resolve() };
       this.buckets.set(key, bucket);
     }
     return bucket;
@@ -91,7 +102,7 @@ export const requestPacer = new RequestPacer();
 /** The pacer as a plugin for the management SDK, whose request hook may return a promise. */
 export const requestPacerPlugin = {
   onRequest: async (request: PacedRequest): Promise<PacedRequest> => {
-    await requestPacer.acquire(request.method);
+    await requestPacer.acquire(request);
     return request;
   },
   onResponse: (result: PacedResult): PacedResult => {
