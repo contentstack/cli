@@ -9,10 +9,9 @@ import {
   existsSync,
   unlinkSync,
   readdirSync,
-  WriteStream,
   readFileSync,
   writeFileSync,
-  createWriteStream,
+  appendFileSync,
 } from 'node:fs';
 
 import { getMetaData, mapKeyAndVal } from './helper';
@@ -32,7 +31,7 @@ export default class FsUtility {
   private defaultInitContent: string;
   private metaPickKeys: Array<string>;
   private currentFileRelativePath: string;
-  private writableStream: WriteStream | null;
+  private isFileOpen = false;
   private metaData: Record<string, any> = {};
   private readIndexer: Record<string, string> = {};
   private writeIndexer: Record<string, string> = {};
@@ -165,8 +164,9 @@ export default class FsUtility {
    * @param path string
    * @return Promise<string | undefined>
    */
-  makeDirectory(path: string): Promise<string | undefined> {
-    return mkdirp(path);
+  async makeDirectory(path: string): Promise<string | undefined> {
+    // NOTE Created before the first await, because some callers write into the folder without waiting for it
+    return mkdirp.sync(path) ?? undefined;
   }
 
   /**
@@ -197,7 +197,7 @@ export default class FsUtility {
    * @return void
    */
   writeIntoFile(chunk: Record<string, string>[], options?: WriteFileOptions): void {
-    if (!this.writableStream) {
+    if (!this.isFileOpen) {
       this.createNewFile();
     }
 
@@ -215,9 +215,7 @@ export default class FsUtility {
     this.writeIndexer[keys(this.writeIndexer).length + 1] = fileName;
     this.currentFileRelativePath = `${this.basePath}/${fileName}`;
     writeFileSync(this.currentFileRelativePath, this.defaultInitContent);
-    this.writableStream = createWriteStream(this.currentFileRelativePath, {
-      flags: 'a',
-    });
+    this.isFileOpen = true;
   }
 
   /**
@@ -251,7 +249,8 @@ export default class FsUtility {
 
     const suffix = fileSizeReachedLimit ? (this.isArray ? ']' : '}') : '';
     fileContent = this.fileExt === 'json' ? `${this.prefixKey}${fileContent}${suffix}` : fileContent;
-    this.writableStream?.write(fileContent);
+    // NOTE Written right away, so the file is complete when the caller reads it or the process ends
+    if (this.isFileOpen) appendFileSync(this.currentFileRelativePath, fileContent as string);
 
     if (!this.prefixKey) this.prefixKey = ',';
     if (fileSizeReachedLimit) {
@@ -289,9 +288,9 @@ export default class FsUtility {
    * @description writing chunks into existing file
    */
   completeFile(closeIndexer?: boolean): void {
-    if (this.writableStream) {
+    if (this.isFileOpen) {
       if (this.fileExt === 'json') {
-        this.writableStream.write(this.isArray ? ']' : '}');
+        appendFileSync(this.currentFileRelativePath, this.isArray ? ']' : '}');
       }
     }
     this.closeFile(closeIndexer);
@@ -301,7 +300,7 @@ export default class FsUtility {
    * @method closeFile
    * @param closeIndexer boolean
    * @return {void}
-   * @description closing current write stream
+   * @description closing current chunk file
    */
   protected closeFile(closeIndexer = true): void {
     if (closeIndexer) {
@@ -314,10 +313,9 @@ export default class FsUtility {
       }
     }
 
-    if (this.writableStream instanceof WriteStream) {
-      this.writableStream.end();
+    if (this.isFileOpen) {
       this.prefixKey = '';
-      this.writableStream = null;
+      this.isFileOpen = false;
     }
   }
 
