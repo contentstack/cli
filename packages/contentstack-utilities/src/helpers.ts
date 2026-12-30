@@ -1,8 +1,7 @@
-import { checkSync } from 'recheck';
-import traverse from 'traverse';
 import { v4 as uuidV4 } from 'uuid';
 import { generate as shortUuidGenerate } from 'short-uuid';
 import authHandler from './auth-handler';
+import { redactKeys } from './redact';
 import { ContentstackClient, HttpClient, cliux, configHandler } from '.';
 import { hasProxy, getProxyUrl } from './proxy-helper';
 
@@ -92,6 +91,8 @@ export const validateFileName = (fileName) => /^[a-zA-Z0-9-_\.]+$/.test(fileName
 // Validate Regex for ReDDos
 export const validateRegex = (str: unknown) => {
   const stringValue = typeof str === 'string' ? str : str.toString();
+  // Loaded on demand: recheck is expensive to load and most commands never need it.
+  const { checkSync } = require('recheck') as typeof import('recheck');
   return checkSync(stringValue, '');
 };
 
@@ -229,13 +230,7 @@ const isSensitiveKey = function (keyStr: string) {
  * from.
  */
 export const redactObject = function (obj: any) {
-  traverse(obj).forEach(function redactor() {
-    // Check if the current key is sensitive
-    if (isSensitiveKey(this.key)) {
-      // Update the current value with '[REDACTED]'
-      this.update('[REDACTED]');
-    }
-  });
+  redactKeys(obj, isSensitiveKey);
 
   return obj;
 };

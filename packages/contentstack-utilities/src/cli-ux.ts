@@ -1,5 +1,4 @@
 import { getChalk, ChalkInstance } from './chalk';
-import inquirer from 'inquirer';
 import { ux as cliux, Args, Flags, Command } from '@oclif/core';
 import { Ora, default as ora } from 'ora';
 import cliProgress from 'cli-progress';
@@ -8,7 +7,18 @@ import CLITable, { TableFlags, TableHeader, TableData, TableOptions } from './cl
 import messageHandler from './message-handler';
 import { PrintOptions, InquirePayload, CliUXPromptOptions, InquirerQuestion, Answers } from './interfaces';
 
-inquirer.registerPrompt('table', require('./inquirer-table-prompt'));
+type Inquirer = typeof import('inquirer').default;
+let inquirerInstance: Inquirer | undefined;
+
+/** Loads inquirer on first use, so commands that never prompt do not pay for it at startup. */
+function getInquirer(): Inquirer {
+  if (!inquirerInstance) {
+    const inquirerModule = require('inquirer');
+    inquirerInstance = (inquirerModule.default ?? inquirerModule) as Inquirer;
+    inquirerInstance.registerPrompt('table', require('./inquirer-table-prompt'));
+  }
+  return inquirerInstance;
+}
 
 /**
  * CLI Interface
@@ -23,6 +33,7 @@ class CLIInterface {
   init(context) {}
 
   registerSearchPlugin(): void {
+    const inquirer = getInquirer();
     inquirer.registerPrompt('search-list', require('inquirer-search-list'));
     inquirer.registerPrompt('search-checkbox', require('inquirer-search-checkbox'));
   }
@@ -69,6 +80,7 @@ class CLIInterface {
   }
 
   async inquire<T>(inquirePayload: InquirePayload | Array<InquirePayload>): Promise<T> {
+    const inquirer = getInquirer();
     try {
       if (Array.isArray(inquirePayload)) {
         return (await inquirer.prompt(inquirePayload)) as T;

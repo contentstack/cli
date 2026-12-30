@@ -1,5 +1,4 @@
 import { URL } from 'url';
-import * as ContentstackDeliverySDK from 'contentstack';
 import { configHandler, CLIError, Command, cliux } from '@contentstack/cli-utilities';
 
 import { Region } from './interfaces';
@@ -26,7 +25,7 @@ abstract class ContentstackCommand extends Command {
 
   get deliveryAPIClient() {
     if (this._deliveryAPIClient) return this._deliveryAPIClient;
-    this._deliveryAPIClient = ContentstackDeliverySDK;
+    this._deliveryAPIClient = require('contentstack'); // loaded on demand to keep startup fast
     return this._deliveryAPIClient;
   }
 

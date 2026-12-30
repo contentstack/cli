@@ -1,5 +1,5 @@
 import * as figlet from 'figlet';
-import { cliux, Help } from '@contentstack/cli-utilities';
+import { Help, ux } from '@oclif/core';
 export default class MyHelpClass extends Help {
   constructor(config, opts) {
     super(config, opts);
@@ -7,7 +7,7 @@ export default class MyHelpClass extends Help {
 
   showRootHelp(): any {
     // Shows Contentstack graphics
-    cliux.print(
+    ux.stdout(
       figlet.textSync('Contentstack', {
         horizontalLayout: 'default',
         verticalLayout: 'default',

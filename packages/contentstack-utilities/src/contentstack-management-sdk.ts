@@ -1,4 +1,4 @@
-import { client, ContentstackClient, ContentstackConfig } from '@contentstack/management';
+import type { ContentstackClient, ContentstackConfig } from '@contentstack/management';
 import authHandler from './auth-handler';
 import { Agent } from 'node:https';
 import configHandler, { default as configStore } from './config-handler';
@@ -162,6 +162,8 @@ class ManagementSDKInitiator {
       option.early_access = Object.values(earlyAccessHeaders);
     }
 
+    // Loaded on demand so commands that never call the API do not load the SDK.
+    const { client } = require('@contentstack/management') as typeof import('@contentstack/management');
     return client(option);
   }
 }

@@ -1,4 +1,4 @@
-import Axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
+import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { IHttpClient } from './client-interface';
 import { HttpResponse } from './http-response';
 import configStore from '../config-handler';
@@ -53,7 +53,8 @@ export class HttpClient implements IHttpClient {
    */
   constructor(request: AxiosRequestConfig = {}, options: HttpClientOptions = {}) {
     this.request = request;
-    this.axiosInstance = Axios.create();
+    const axiosModule = require('axios'); // eslint-disable-line @typescript-eslint/no-require-imports -- loaded on demand
+    this.axiosInstance = (axiosModule.default ?? axiosModule).create();
     this.disableEarlyAccessHeaders = options.disableEarlyAccessHeaders || false;
 
     // Sets payload format as json by default

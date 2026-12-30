@@ -1,4 +1,4 @@
-import traverse from 'traverse';
+import { redactKeys } from '../redact';
 import { klona } from 'klona/full';
 import { normalize } from 'path';
 import * as winston from 'winston';
@@ -124,12 +124,7 @@ export default class Logger {
   }
 
   private redactObject(obj: any, consoleMode: boolean = false) {
-    const self = this;
-    traverse(obj).forEach(function redactor() {
-      if (this.key && self.isSensitiveKey(this.key, consoleMode)) {
-        this.update('[REDACTED]');
-      }
-    });
+    redactKeys(obj, (key) => this.isSensitiveKey(key, consoleMode));
 
     return obj;
   }

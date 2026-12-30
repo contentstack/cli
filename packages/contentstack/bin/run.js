@@ -2,7 +2,22 @@
 
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const Module = require('module');
+
+// Keep V8's compiled code between runs. The cache lives in the user's own cache folder rather than
+// the shared temp folder, and Node carries on without it if the folder cannot be written.
+if (typeof Module.enableCompileCache === 'function') {
+  try {
+    const cacheRoot =
+      process.env.XDG_CACHE_HOME ||
+      (process.platform === 'win32' && process.env.LOCALAPPDATA) ||
+      path.join(os.homedir(), '.cache');
+    Module.enableCompileCache(process.env.NODE_COMPILE_CACHE || path.join(cacheRoot, 'csdx', 'compile-cache'));
+  } catch {
+    /* startup must not depend on the cache */
+  }
+}
 
 // In this monorepo, pnpm can place a second physical copy of @contentstack/cli-utilities
 // (older chalk cache) while plugins resolve the main package's symlinked copy. Force all
@@ -52,6 +67,10 @@ if (fs.existsSync(utilitiesPkgJson)) {
       // Call the original emitWarning function for other warnings
       originalEmitWarning.call(process, warning, type, code, ...args);
     };
+
+    // Version and help need no config, logger or SDK, so they are answered before those are loaded.
+    const { runFastPath } = require('../lib/fast-path');
+    if (await runFastPath(process.argv.slice(2), __dirname)) return;
 
     const oclif = await import('@oclif/core');
     await oclif.execute({ development: false, dir: __dirname });

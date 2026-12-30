@@ -1,6 +1,6 @@
 'use strict';
 
-import { AxiosResponse, AxiosResponseHeaders, RawAxiosResponseHeaders } from 'axios';
+import type { AxiosResponse, AxiosResponseHeaders, RawAxiosResponseHeaders } from 'axios';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export class HttpResponse<_ResponseType = any> {

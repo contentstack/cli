@@ -1,4 +1,4 @@
-import { AxiosError } from 'axios';
+import type { AxiosError } from 'axios';
 import { ClassifiedError, ErrorContext } from '../interfaces';
 import { formatError } from '../helpers';
 import { ERROR_TYPES } from '../constants/errorTypes';

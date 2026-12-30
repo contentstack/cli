@@ -1,6 +1,4 @@
-import cliTable, { Header } from 'tty-table';
-import * as yaml from 'js-yaml';
-import { parse as csvParse } from 'papaparse';
+import type { Header } from 'tty-table';
 import { Flags } from '@oclif/core';
 import { cliux, FlagInput } from '.';
 
@@ -129,15 +127,15 @@ export default class CLITable {
             console.log(JSON.stringify(tableData, null, 2));
             return;
           case 'yaml':
-            console.log(yaml.dump(tableData));
+            console.log(require('js-yaml').dump(tableData));
             return;
           case 'csv':
-            console.log(csvParse(tableData));
+            console.log(require('papaparse').parse(tableData));
             return;
         }
       }
       if (flags.csv) {
-        console.log(csvParse(tableData));
+        console.log(require('papaparse').parse(tableData));
       }
     }
 
@@ -149,6 +147,8 @@ export default class CLITable {
       showHeader: !flags?.['no-header'],
     };
 
+    // Loaded on demand: only commands that print a table pay for the renderer.
+    const cliTable = require('tty-table');
     cliux.print(cliTable(headers, tableData, config).render());
   }
 }

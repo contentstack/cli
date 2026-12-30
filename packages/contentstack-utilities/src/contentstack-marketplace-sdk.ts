@@ -1,6 +1,6 @@
 import { Agent } from 'node:https';
 import type { App, AppData } from '@contentstack/marketplace-sdk/types/marketplace/app';
-import { client, ContentstackConfig, ContentstackClient, ContentstackToken } from '@contentstack/marketplace-sdk';
+import type { ContentstackConfig, ContentstackClient, ContentstackToken } from '@contentstack/marketplace-sdk';
 import type { Installation } from '@contentstack/marketplace-sdk/types/marketplace/installation';
 
 import authHandler from './auth-handler';
@@ -123,6 +123,8 @@ class MarketplaceSDKInitiator {
       }
     }
 
+    // Loaded on demand so commands that never call the Marketplace API do not load the SDK.
+    const { client } = require('@contentstack/marketplace-sdk') as typeof import('@contentstack/marketplace-sdk');
     return client(option);
   }
 }

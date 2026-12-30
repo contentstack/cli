@@ -1,0 +1,56 @@
+import { expect } from 'chai';
+import { execFileSync } from 'child_process';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+
+// Runs in its own process with its own config folder, because the store location is read at load time.
+function inFreshProcess(script: string): any {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'csdx-config-'));
+  const root = process.cwd(); // mocha runs from the package folder
+  try {
+    const source = `
+      const crypto = require('crypto'); const original = crypto.pbkdf2Sync; let derivations = 0;
+      crypto.pbkdf2Sync = (...args) => { derivations++; return original(...args); };
+      const config = require('./src').configHandler;
+      const result = (() => { ${script} })();
+      process.stdout.write('RESULT' + JSON.stringify(result));`;
+    const out = execFileSync(process.execPath, ['-r', 'ts-node/register/transpile-only', '-e', source], {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, CS_CLI_CONFIG_PATH: dir, HOME: dir, XDG_CONFIG_HOME: dir, NODE_ENV: 'test' },
+    });
+    return JSON.parse(out.split('RESULT')[1]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+describe('config store cache', function () {
+  this.timeout(30000);
+
+  it('derives the key once for repeated reads of an unchanged file', () => {
+    const result = inFreshProcess(`
+      config.set('region', { name: 'AWS-NA' }); config.get('region');
+      const before = derivations; for (let i = 0; i < 50; i++) config.get('region');
+      return derivations - before;`);
+    expect(result).to.equal(0);
+  });
+
+  it('returns written values and keeps callers from changing the stored copy', () => {
+    const result = inFreshProcess(`
+      config.set('a.b', { c: 1 }); config.get('a.b').c = 2; const first = config.get('a.b').c;
+      config.set('a.b', { c: 3 }); const second = config.get('a.b').c;
+      config.delete('a.b'); return [first, second, config.get('a.b') === undefined];`);
+    expect(result).to.deep.equal([1, 3, true]);
+  });
+
+  it('sees changes that another process writes', () => {
+    const result = inFreshProcess(`
+      config.set('x', 'old'); config.get('x');
+      require('child_process').execFileSync(process.execPath, ['-r', 'ts-node/register/transpile-only', '-e',
+        "require('./src').configHandler.set('x', 'new')"], { env: process.env });
+      return config.get('x');`);
+    expect(result).to.equal('new');
+  });
+});

@@ -28,10 +28,9 @@ export default async function (_opts): Promise<void> {
   }
 
   // Perform update check if needed
-  const httpClient = new HttpClient();
-
   if (now - cache.lastChecked > versionUpgradeWarningFrequencyConfig.versionSyncDuration) {
     try {
+      const httpClient = new HttpClient();
       const latestVersion = (await httpClient.get(`https://registry.npmjs.org/@contentstack/cli/latest`))?.data
         ?.version;
       if (!latestVersion) {

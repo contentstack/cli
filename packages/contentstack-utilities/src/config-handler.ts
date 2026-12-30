@@ -1,7 +1,7 @@
 import Conf from 'conf';
 import has from 'lodash/has';
 import { v4 as uuid } from 'uuid';
-import { existsSync, unlinkSync, readFileSync } from 'fs';
+import { existsSync, unlinkSync, readFileSync, statSync } from 'fs';
 import { getChalk } from './chalk';
 import { cliux } from '.';
 
@@ -20,6 +20,44 @@ const pathPrefix = path.join('configstore', `${CONFIG_NAME}.json`);
 const oldConfigPath = path.join(oldConfigDirectory, pathPrefix);
 
 const cwd = process.env.CS_CLI_CONFIG_PATH;
+
+type StoreSnapshot = { signature: string; store: Record<string, any> };
+const storeSnapshots = new WeakMap<object, StoreSnapshot>();
+
+function fileSignature(filePath: string): string | undefined {
+  try {
+    const { ino, size, mtimeNs, ctimeNs } = statSync(filePath, { bigint: true });
+    return `${ino}:${size}:${mtimeNs}:${ctimeNs}`;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Conf re-reads and decrypts the whole file on every `get`, and each decryption derives its key
+ * again with 10,000 PBKDF2 rounds. This keeps the decrypted store until the file changes on disk,
+ * so writes from this process or from another one are still picked up on the next read.
+ */
+class CachedConf extends Conf<Record<string, any>> {
+  get store(): Record<string, any> {
+    const signature = fileSignature(this.path);
+    const snapshot = storeSnapshots.get(this);
+    if (signature && snapshot?.signature === signature) {
+      return structuredClone(snapshot.store); // callers mutate what they get, as they could before
+    }
+
+    const store = super.store;
+    // Only keep the result if the file was not replaced while it was being read.
+    if (signature && fileSignature(this.path) === signature) {
+      storeSnapshots.set(this, { signature, store: structuredClone(store) });
+    }
+    return store;
+  }
+
+  set store(value: Record<string, any>) {
+    super.store = value;
+  }
+}
 
 class Config {
   private config: Conf;
@@ -105,12 +143,12 @@ class Config {
   }
 
   private fallbackInit(): Conf {
-    return new Conf({ configName: CONFIG_NAME, encryptionKey: ENC_KEY });
+    return new CachedConf({ configName: CONFIG_NAME, encryptionKey: ENC_KEY });
   }
 
   private getObfuscationKey() {
     const obfuscationKeyName = 'obfuscation_key';
-    const encConfig = new Conf({ configName: ENC_CONFIG_NAME, cwd });
+    const encConfig = new CachedConf({ configName: ENC_CONFIG_NAME, cwd });
     let obfuscationKey: any = encConfig?.get(obfuscationKeyName);
 
     if (!obfuscationKey) {
@@ -140,7 +178,7 @@ class Config {
         // NOTE reading current code base encrypted file if exist
         const encryptionKey: any = this.getObfuscationKey();
         this.safeDeleteConfigIfInvalid(oldConfigPath);
-        this.config = new Conf({ configName: CONFIG_NAME, encryptionKey, cwd });
+        this.config = new CachedConf({ configName: CONFIG_NAME, encryptionKey, cwd });
 
         if (Object.keys(configData || {})?.length) {
           this.config.set(configData); // NOTE set config data if passed any
@@ -162,7 +200,7 @@ class Config {
     try {
       if (skip === false) {
         this.safeDeleteConfigIfInvalid(oldConfigPath);
-        const config = new Conf({ configName: CONFIG_NAME });
+        const config = new CachedConf({ configName: CONFIG_NAME });
         const oldConfigData = this.getConfigDataAndUnlinkConfigFile(config);
         this.getEncryptedConfig(oldConfigData, true);
       } else {
@@ -180,7 +218,7 @@ class Config {
   private getDecryptedConfig(configData?: Record<string, unknown>) {
     try {
       this.safeDeleteConfigIfInvalid(oldConfigPath);
-      this.config = new Conf({ configName: CONFIG_NAME, cwd });
+      this.config = new CachedConf({ configName: CONFIG_NAME, cwd });
 
       if (Object.keys(configData || {})?.length) {
         this.config.set(configData); // NOTE set config data if passed any
@@ -191,7 +229,7 @@ class Config {
       try {
         const encryptionKey: any = this.getObfuscationKey();
         this.safeDeleteConfigIfInvalid(oldConfigPath);
-        let config = new Conf({ configName: CONFIG_NAME, encryptionKey, cwd });
+        let config = new CachedConf({ configName: CONFIG_NAME, encryptionKey, cwd });
         const oldConfigData = this.getConfigDataAndUnlinkConfigFile(config);
         this.getDecryptedConfig(oldConfigData); // NOTE NOTE reinitialize the config with old data and new decrypted file
       } catch (_error) {
