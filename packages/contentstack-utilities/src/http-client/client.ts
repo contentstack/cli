@@ -380,52 +380,6 @@ export class HttpClient implements IHttpClient {
    * @returns {Request}
    */
   async createAndSendRequest(method: HttpMethod, url: string): Promise<AxiosResponse> {
-    let counter = 0;
-    this.axiosInstance.interceptors.response.use(null, async (error) => {
-      const { message, response, code } = error;
-      
-      // Don't retry proxy connection errors - fail fast
-      const proxyErrorCodes = ['ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND', 'ERR_BAD_RESPONSE'];
-      const isProxyConfigured = this.request.proxy || hasProxy();
-      
-      if (isProxyConfigured && (proxyErrorCodes.includes(code) || message?.includes('ERR_BAD_RESPONSE'))) {
-        const proxyUrl = this.request.proxy && typeof this.request.proxy === 'object'
-          ? `${this.request.proxy.protocol}://${this.request.proxy.host}:${this.request.proxy.port}`
-          : getProxyUrl();
-        
-        return Promise.reject(new Error(`Proxy error: Unable to connect to proxy server at ${proxyUrl}. Please verify your proxy configuration.`));
-      }
-      
-      if (response?.data?.error_message?.includes('access token is invalid or expired')) {
-        const token = await this.refreshToken();
-        this.headers({ ...this.request.headers, authorization: token.authorization });
-        return await this.axiosInstance({
-          url,
-          method,
-          withCredentials: true,
-          ...this.request,
-          data: this.prepareRequestPayload(),
-        });
-      }
-      
-      if (
-        !(message.includes('timeout') || message.includes('Network Error') || message.includes('getaddrinfo ENOTFOUND'))
-      ) {
-        return Promise.reject(error);
-      }
-      if (counter < 1) {
-        counter++;
-        return await this.axiosInstance({
-          url,
-          method,
-          withCredentials: true,
-          ...this.request,
-          data: this.prepareRequestPayload(),
-        });
-      }
-      return Promise.reject(error);
-    });
-
     if (!this.disableEarlyAccessHeaders) {
       // Add early access header by default
       const earlyAccessHeaders = configStore.get(`earlyAccessHeaders`);
@@ -445,13 +399,53 @@ export class HttpClient implements IHttpClient {
       }
     }
 
-    return await this.axiosInstance({
+    // Taken now, because the client is shared and the next request changes its settings and payload.
+    const request: AxiosRequestConfig = {
       url,
       method,
       withCredentials: true,
       ...this.request,
       data: this.prepareRequestPayload(),
-    });
+    };
+    let hasRefreshedToken = false;
+    let hasRetried = false;
+
+    for (;;) {
+      try {
+        return await this.axiosInstance({ ...request });
+      } catch (error: any) {
+        const message: string = error.message ?? '';
+
+        // Don't retry proxy connection errors - fail fast
+        const proxyErrorCodes = ['ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND', 'ERR_BAD_RESPONSE'];
+        const isProxyConfigured = request.proxy || hasProxy();
+        if (isProxyConfigured && (proxyErrorCodes.includes(error.code) || message.includes('ERR_BAD_RESPONSE'))) {
+          const proxyUrl =
+            request.proxy && typeof request.proxy === 'object'
+              ? `${request.proxy.protocol}://${request.proxy.host}:${request.proxy.port}`
+              : getProxyUrl();
+
+          throw new Error(
+            `Proxy error: Unable to connect to proxy server at ${proxyUrl}. Please verify your proxy configuration.`,
+          );
+        }
+
+        const isTokenExpired = error.response?.data?.error_message?.includes?.('access token is invalid or expired');
+        if (isTokenExpired && !hasRefreshedToken) {
+          hasRefreshedToken = true;
+          const { authorization } = await this.refreshToken();
+          this.headers({ authorization });
+          request.headers = { ...request.headers, authorization };
+          continue;
+        }
+
+        const isConnectionProblem = ['timeout', 'Network Error', 'getaddrinfo ENOTFOUND'].some((text) =>
+          message.includes(text),
+        );
+        if (!isConnectionProblem || hasRetried) throw error;
+        hasRetried = true;
+      }
+    }
   }
 
   /**
